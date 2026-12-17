@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TiempoPesca · Acceso anticipado</title>
+<meta name="claude:search" content="Página para apuntarse al acceso anticipado de TiempoPesca, una app para saber si merece la pena ir a pescar a un tramo de río, por su tiempo y su caudal. Un cielo azul sobre un río con árboles, un titular grande y un único campo para dejar el correo. Landing de lista de espera de una app móvil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="El tiempo hora a hora y el caudal de tu tramo de pesca en Castilla y León, para saber si merece la pena ir. También sin cobertura. Apúntate al acceso anticipado gratis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='220' fill='%230A5A72'/%3E%3Cg transform='translate(15 32)'%3E%3Cpath d='M612 168C452 236 458 342 566 410C668 474 676 548 652 640C622 756 522 806 430 772C346 740 322 660 346 566' fill='none' stroke='%23F4F8FA' stroke-width='88' stroke-linecap='round'/%3E%3Cpath d='M346 566L452 640' stroke='%23F4F8FA' stroke-width='72' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+/* Los colores de las escenas de la app: cielo de día y, en oscuro, el mismo río de noche */
+:root{color-scheme:light dark;--cielo1:light-dark(#0a67b8,#081a30);--cielo2:light-dark(#1f74b5,#163f6b);--orilla:light-dark(#14603f,#0c3324);--arbol:light-dark(#0f4c32,#082419);--agua1:light-dark(#1b7fb0,#123f5e);--agua2:light-dark(#0b5680,#0a2a40);--blanco:#fff;--tinta:#0b1f2a;--boton:light-dark(#0b1f2a,#ffd166);--txboton:light-dark(#fff,#2a1e00);--fallo:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--agua2);color:var(--blanco);font:17px/1.5 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fallo);outline-offset:3px}
+main{min-height:100svh;display:grid;grid-template-rows:1fr auto;background:linear-gradient(var(--cielo1),var(--cielo2) 70%)}
+.cabeza{width:100%;max-width:640px;margin:auto;padding:clamp(28px,7vh,72px) 20px 24px;display:grid;gap:20px;align-content:center}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.marca svg{width:36px;height:36px;border-radius:9px}
+h1{margin:0;font-size:clamp(36px,8.5vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin:0;font-size:clamp(18px,2.6vw,20px);max-width:34ch;text-wrap:pretty}
+form{display:grid;gap:10px;margin-top:6px}
+.fila{display:flex;flex-wrap:wrap;gap:10px}
+input[type=email]{flex:1 1 230px;height:60px;border:0;border-radius:16px;padding:0 18px;font:inherit;font-size:19px;font-weight:600;color:var(--tinta);background:#fff}
+input::placeholder{color:#5b6b73}
+button{height:60px;flex:1 0 auto;border:0;border-radius:16px;padding:0 26px;font:inherit;font-size:19px;font-weight:800;color:var(--txboton);background:var(--boton);cursor:pointer;transition:transform .15s cubic-bezier(.3,1.45,.5,1)}
+button:active{transform:scale(.96)}
+button[disabled]{opacity:.7;cursor:progress}
+.pista{margin:0;font-size:15px;opacity:.92}
+.error{margin:0;font-weight:800;color:var(--fallo)}
+.error:empty{display:none}
+.hecho{display:grid;gap:6px;padding:20px;border-radius:20px;background:rgba(4,14,24,.34)}
+.hecho strong{font-size:24px;line-height:1.2}
+[hidden]{display:none!important}
+.trampa{position:absolute;left:-9999px}
+.rio{display:block;width:100%;height:clamp(110px,22vh,190px)}
+.ola{animation:corre 9s linear infinite}
+.ola.b{animation-duration:14s}
+@keyframes corre{to{transform:translateX(-600px)}}
+footer{background:var(--agua2);padding:18px 20px 28px;font-size:15px}
+footer>div{max-width:640px;margin:auto;display:grid;gap:10px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 8px;opacity:.92}
+@media(prefers-reduced-motion:reduce){.ola{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="cabeza">
+    <div class="marca">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#0A5A72"/><g transform="translate(15 32)"><path d="M612 168C452 236 458 342 566 410C668 474 676 548 652 640C622 756 522 806 430 772C346 740 322 660 346 566" fill="none" stroke="#F4F8FA" stroke-width="88" stroke-linecap="round"/><path d="M346 566L452 640" stroke="#F4F8FA" stroke-width="72" stroke-linecap="round"/></g></svg>
+      TiempoPesca
+    </div>
+    <h1>¿Merece la pena ir hoy al río?</h1>
+    <p class="sub">El tiempo hora a hora, cómo baja el agua y si el día cuadra con lo que a ti te funciona. En tu tramo, de los 2.354 de Castilla y León, y también sin cobertura.</p>
+
+    <form id="form" novalidate>
+      <label class="pista" for="correo">Apúntate y te avisamos para probarla gratis antes que nadie.</label>
+      <div class="fila">
+        <input id="correo" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <button id="enviar" type="submit">Apuntarme</button>
+      </div>
+      <!-- Campo trampa para robots: una persona no lo ve ni lo rellena -->
+      <input class="trampa" id="trampa" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="error" id="error" role="alert"></p>
+      <p class="pista">Si tienes Android, usa el correo de tu cuenta de Google: con él te daremos acceso en Google Play.</p>
+    </form>
+
+    <div class="hecho" id="hecho" hidden role="status" tabindex="-1">
+      <strong>¡Apuntado!</strong>
+      <span>Mira tu correo y pulsa «Confirmar» (si no está, en spam o promociones). Después solo te escribiremos para avisarte de cuándo puedes instalarla.</span>
+    </div>
+  </div>
+
+  <svg class="rio" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80Q300 52 620 76T1200 64V190H0Z" fill="var(--orilla)"/>
+    <g fill="var(--arbol)"><ellipse cx="90" cy="52" rx="13" ry="42"/><ellipse cx="150" cy="64" rx="10" ry="30"/><ellipse cx="860" cy="48" rx="13" ry="40"/><ellipse cx="910" cy="58" rx="10" ry="30"/><ellipse cx="1090" cy="46" rx="12" ry="38"/></g>
+    <g class="ola b"><path d="M0 110Q150 96 300 110T600 110T900 110T1200 110T1500 110T1800 110V190H0Z" fill="var(--agua1)"/></g>
+    <g class="ola"><path d="M0 140Q150 128 300 140T600 140T900 140T1200 140T1500 140T1800 140V190H0Z" fill="var(--agua2)"/></g>
+  </svg>
+</main>
+
+<footer>
+  <div>
+    <details>
+      <summary>Qué hacemos con tu correo</summary>
+      <p>Solo lo usamos para avisarte del acceso anticipado y del lanzamiento de la app. No lo cedemos a nadie.</p>
+      <p>Responsable: <span id="titular"></span>. Contacto: <span id="contacto"></span>.</p>
+      <p>Se guarda en Brevo, un servicio de envío de correos con servidores en la Unión Europea, hasta que te des de baja con el enlace de cualquier correo o escribiéndonos.</p>
+      <p>Puedes pedir ver, corregir o borrar tus datos escribiendo a ese correo, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+    </details>
+  </div>
+</footer>
+
+<script>
+{
+  // FORMULARIO: el formulario de Brevo (lista «Acceso anticipado», con doble confirmación). TITULAR y CORREO: rellenar antes de subir.
+  const AJUSTES = { FORMULARIO: "https://92cb8270.sibforms.com/serve/MUIFAIMsR43IHW4WTZXhXEIoJcHa1X0mTnDTu_OE5A4Omr8f51d2WnUaF0y7MCaAUkavqIAO88NI5h5qEvOF98VaXVl2AYH4fSCaxF4YanF3IsAn7_Ct1Mva1l1sIsjqloqyJ6nh6IL-h4YgJfczbsmfFb81BnlhHakwjqZRMJCWnIBwP8Vd_Mytuc1DuwJI1HacqnbCBZX2VvmoWw==", TITULAR: "", CORREO: "" };
+
+  const $ = (i) => document.getElementById(i);
+  $("titular").textContent = AJUSTES.TITULAR || "pendiente de rellenar";
+  $("contacto").textContent = AJUSTES.CORREO || "pendiente de rellenar";
+
+  const valido = (c) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const correo = $("correo").value.trim();
+    $("error").textContent = "";
+    if (!valido(correo)) {
+      $("error").textContent = "Revisa el correo: parece que le falta algo.";
+      $("correo").focus();
+      return;
+    }
+    if ($("trampa").value) return; // robot
+    $("enviar").disabled = true;
+    $("enviar").textContent = "Un momento…";
+    try {
+      if (AJUSTES.FORMULARIO) {
+        const datos = new FormData();
+        datos.append("EMAIL", correo);
+        datos.append("email_address_check", "");
+        datos.append("locale", "es");
+        // Con isAjax Brevo responde {"success": true|false} en vez de llevar a su propia página
+        const r = await fetch(`${AJUSTES.FORMULARIO}?isAjax=1`, { method: "POST", body: datos });
+        const { success } = await r.json();
+        if (!success) throw new Error("Brevo no lo ha aceptado");
+      }
+      $("form").hidden = true;
+      $("hecho").hidden = false;
+      $("hecho").focus?.();
+    } catch {
+      $("error").textContent = "No ha salido. Comprueba el correo y la conexión, y vuelve a probar.";
+      $("enviar").disabled = false;
+      $("enviar").textContent = "Apuntarme";
+    }
+  });
+}
+</script>
+</body>
+</html>
